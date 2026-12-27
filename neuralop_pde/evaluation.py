@@ -164,9 +164,13 @@ def evaluate_suite(cfg: RunConfig) -> dict[str, Path]:
     )
     obs_path = results_dir / "observations.npz"
     np.savez_compressed(obs_path, **observations)
-    env_path = results_dir / "environment.txt"
-    env_path.write_text(environment_text())
     latency_path = measure_latency(cfg, dataset, predictors_cache=None)
+    env_path = results_dir / "environment.txt"
+    env_path.write_text(
+        environment_text()
+        + "latency_torch_threads: 1\n"
+        + f"run: {cfg.name}\n"
+    )
     return {
         "scores": scores_path,
         "contrasts": contrasts_path,
